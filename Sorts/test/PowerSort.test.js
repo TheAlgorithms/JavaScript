@@ -80,4 +80,15 @@ describe('PowerSort', () => {
 
     expect(powerSort(array)).toEqual(expected)
   })
+  it('should handle a final single-element run', () => {
+    const array = [
+      ...Array.from({ length: 32 }, (_, index) => 100 - index),
+      200
+    ]
+
+    expect(powerSort(array)).toEqual([
+      ...Array.from({ length: 32 }, (_, index) => index + 69),
+      200
+    ])
+  })
 })
