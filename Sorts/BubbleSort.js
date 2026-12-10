@@ -1,6 +1,6 @@
 /* Bubble Sort is an algorithm to sort an array. It
  *  compares adjacent element and swaps their position
- *  The big O on bubble sort in worst and best case is O(N^2).
+ 
  *  Not efficient.
  *  Somehow if the array is sorted or nearly sorted then we can optimize bubble sort by adding a flag.
  *
