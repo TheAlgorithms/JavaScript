@@ -23,7 +23,7 @@ function createGraph(V, E) {
 function djikstra(graph, V, src) {
   const vis = Array(V).fill(0)
   const dist = []
-  for (let i = 0; i < V; i++) dist.push([10000, -1])
+  for (let i = 0; i < V; i++) dist.push([Infinity, -1])
   dist[src][0] = 0
 
   for (let i = 0; i < V - 1; i++) {
