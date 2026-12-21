@@ -90,16 +90,19 @@ class Trie {
     if (child.count >= count) child.count -= count
     else child.count = 0
 
-    // If some occurrences are left we don't delete it or else
-    // if the object forms some other objects prefix we don't delete it
-    // For checking an empty object
-    // https://stackoverflow.com/questions/679915/how-do-i-test-for-an-empty-javascript-object
-    if (
-      child.count <= 0 &&
-      Object.keys(child.children).length &&
-      child.children.constructor === Object
+    // If some occurrences are left we don't delete the node, and if the
+    // node is a prefix of another word we don't delete it either. Prune
+    // the branch upwards: delete every node on the path that no longer
+    // ends a word and has no children left.
+    let node = child
+    while (
+      node.parent !== null &&
+      node.count <= 0 &&
+      Object.keys(node.children).length === 0
     ) {
-      child.parent.children[child.key] = undefined
+      const parent = node.parent
+      delete parent.children[node.key]
+      node = parent
     }
   }
 
