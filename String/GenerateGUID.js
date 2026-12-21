@@ -11,10 +11,10 @@ export const Guid = () => {
     const randomChar = (currentDateMilliseconds + Math.random() * 16) % 16 | 0
     currentDateMilliseconds = Math.floor(currentDateMilliseconds / 16)
     return (
-      currentChar === 'x' ? randomChar : (randomChar & 0x7) | 0x8
+      currentChar === 'x' ? randomChar : (randomChar & 0x3) | 0x8
     ).toString(16)
   })
 }
 
 // > Guid()
-// 'edc848db-3478-1760-8b55-7986003d895f'
+// 'edc848db-3478-4760-8b55-7986003d895f'
