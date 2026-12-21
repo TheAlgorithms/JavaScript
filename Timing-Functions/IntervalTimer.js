@@ -6,6 +6,8 @@
  *   multiple timer instances<u/>.
  */
 class IntervalTimer {
+  static instance = null
+
   /**
    * @description Constructor for Timer.
    * @param interval Sets the interval for running the timer.
@@ -13,13 +15,14 @@ class IntervalTimer {
    * @return {IntervalTimer} If exists, the existing object.
    */
   constructor(interval = 10, callBack = () => {}) {
-    this.prevInterval = 0
-    if (this.instance == null) {
+    if (IntervalTimer.instance == null) {
       this.interval = interval
       this.callBack = callBack
-      this.instance = this
+      this.startTime = null
+      this.lastCheckedTime = null
+      IntervalTimer.instance = this
     } else {
-      return this.instance
+      return IntervalTimer.instance
     }
   }
 
@@ -27,6 +30,8 @@ class IntervalTimer {
    * @description Starts the timer.
    */
   startTimer() {
+    this.startTime = Date.now()
+    this.lastCheckedTime = this.startTime
     this.timer = setInterval(this.callBack, this.interval)
   }
 
@@ -37,23 +42,32 @@ class IntervalTimer {
   resetTimer() {
     clearInterval(this.timer)
     this.callBack = () => {}
-    return this.getElapsedTime()
+    const elapsed = this.getElapsedTime()
+    this.startTime = Date.now()
+    this.lastCheckedTime = this.startTime
+    return elapsed
   }
 
   /**
-   * @return {number} Elapsed time in milliseconds since reset.
+   * @return {number} Elapsed time in milliseconds since the last check.
    */
   getElapsedTime(offset = 0) {
-    this.timeElapsed = this.timer - this.prevInterval
-    this.prevInterval = this.timer
+    const now = Date.now()
+    if (this.lastCheckedTime == null) {
+      this.lastCheckedTime = now
+      return -offset
+    }
+    this.timeElapsed = now - this.lastCheckedTime
+    this.lastCheckedTime = now
     return this.timeElapsed - offset
   }
 
   /**
-   * @return {number} Elapsed time since start.
+   * @return {number} Elapsed time in milliseconds since start.
    */
   getRunTime() {
-    return this.timer
+    if (this.startTime == null) return 0
+    return Date.now() - this.startTime
   }
 }
 
