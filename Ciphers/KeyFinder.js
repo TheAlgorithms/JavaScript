@@ -1,7 +1,7 @@
 /**
  * Find and retrieve the encryption key automatically.
  * @param {string} str - The input encrypted string.
- * @returns {number} - The encryption key found, or 0 if not found.
+ * @returns {number} - The encryption key found, or -1 if not found.
  */
 function keyFinder(str) {
   // str is used to get the input of encrypted string
@@ -55,7 +55,7 @@ function keyFinder(str) {
       } // end for (let i=0; i < wordBank.length; i++)
     }
   }
-  return 0 // return 0 if found nothing
+  return -1 // return -1 if found nothing (0 is a valid key)
 }
 
 /**
@@ -84,7 +84,6 @@ function caesarCipherEncodeAndDecodeEngine(inStr, numShifted) {
           while (diff >= 10) {
             diff = diff % 10
           }
-          document.getElementById('diffID').innerHTML = diff
 
           shiftedCharCode = 57 - diff
 
@@ -97,7 +96,6 @@ function caesarCipherEncodeAndDecodeEngine(inStr, numShifted) {
           while (diff >= 10) {
             diff = diff % 10
           }
-          document.getElementById('diffID').innerHTML = diff
 
           shiftedCharCode = 48 + diff
 
@@ -152,4 +150,4 @@ function caesarCipherEncodeAndDecodeEngine(inStr, numShifted) {
 export { keyFinder }
 
 // > keyFinder('test')
-// 0
+// -1
