@@ -10,7 +10,7 @@
 
 export function minSwapsToSort(items) {
   const sortedArray = items.slice()
-  sortedArray.sort()
+  sortedArray.sort((a, b) => a - b)
   const indexMap = {}
   for (let i = 0; i < items.length; i++) {
     indexMap[items[i]] = i
