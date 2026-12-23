@@ -4,8 +4,7 @@
  * @returns {string} - Format to (XXX) XXX-XXXX pattern
  */
 const formatPhoneNumber = (phoneNumber) => {
-  if (phoneNumber.length !== 10 || isNaN(phoneNumber)) {
-    // return "Invalid phone number."
+  if (typeof phoneNumber !== 'string' || !/^\d{10}$/.test(phoneNumber)) {
     throw new TypeError('Invalid phone number!')
   }
 
