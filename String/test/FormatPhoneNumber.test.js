@@ -7,6 +7,18 @@ describe('Testing the formatPhoneNumber functions', () => {
       'Invalid phone number!'
     )
     expect(() => formatPhoneNumber(12345)).toThrow('Invalid phone number!')
+    expect(() => formatPhoneNumber('12345.6789')).toThrow(
+      'Invalid phone number!'
+    )
+    expect(() => formatPhoneNumber('12345e6789')).toThrow(
+      'Invalid phone number!'
+    )
+    expect(() => formatPhoneNumber('   1234567')).toThrow(
+      'Invalid phone number!'
+    )
+    expect(() => formatPhoneNumber('+123456789')).toThrow(
+      'Invalid phone number!'
+    )
   })
 
   it('expects to return the formatted phone number', () => {
