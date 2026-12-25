@@ -18,3 +18,14 @@ test('Test Case PrimMST 1', () => {
   const res = graph.PrimMST(1)
   expect(res).toEqual(expectedGraph)
 })
+
+test('Test Case PrimMST 2: chooses the cheapest edge to the tree', () => {
+  const graph = new GraphWeightedUndirectedAdjacencyList()
+  graph.addEdge('A', 'B', 2)
+  graph.addEdge('B', 'C', 3)
+  graph.addEdge('A', 'C', 4) // Removed in MST
+  const expectedGraph = new GraphWeightedUndirectedAdjacencyList()
+  expectedGraph.addEdge('A', 'B', 2)
+  expectedGraph.addEdge('B', 'C', 3)
+  expect(graph.PrimMST('A')).toEqual(expectedGraph)
+})
