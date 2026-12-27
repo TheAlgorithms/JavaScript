@@ -38,13 +38,13 @@ class GraphWeightedUndirectedAdjacencyList {
     while (!priorityQueue.isEmpty()) {
       const node = priorityQueue.pop()
       Object.keys(this.connections[node]).forEach((neighbour) => {
+        // Prim keys a node by its cheapest edge to the tree, not by its
+        // distance from the start node
         if (
           priorityQueue.contains(neighbour) &&
-          distance[node] + this.connections[node][neighbour] <
-            distance[neighbour]
+          this.connections[node][neighbour] < distance[neighbour]
         ) {
-          distance[neighbour] =
-            distance[node] + this.connections[node][neighbour]
+          distance[neighbour] = this.connections[node][neighbour]
           parent[neighbour] = node
           priorityQueue.update(neighbour, distance[neighbour])
         }
