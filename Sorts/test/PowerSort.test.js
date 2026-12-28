@@ -11,11 +11,8 @@ describe('PowerSort', () => {
 
   it('should sort arrays correctly', () => {
     expect(powerSort([5, 4])).toEqual([4, 5])
-
     expect(powerSort([8, 4, 10, 15, 9])).toEqual([4, 8, 9, 10, 15])
-
     expect(powerSort([1, 2, 3])).toEqual([1, 2, 3])
-
     expect(powerSort([10, 5, 3, 8, 2, 6, 4, 7, 9, 1])).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10
     ])
@@ -45,7 +42,6 @@ describe('PowerSort', () => {
 
   it('should return the same array after sorting', () => {
     const array = [5, 3, 1, 4, 2]
-
     const result = powerSort(array)
 
     expect(result).toBe(array)
@@ -80,6 +76,7 @@ describe('PowerSort', () => {
 
     expect(powerSort(array)).toEqual(expected)
   })
+
   it('should handle a final single-element run', () => {
     const array = [
       ...Array.from({ length: 32 }, (_, index) => 100 - index),
@@ -90,5 +87,18 @@ describe('PowerSort', () => {
       ...Array.from({ length: 32 }, (_, index) => index + 69),
       200
     ])
+  })
+
+  it('should preserve the order of equal elements across merged runs', () => {
+    const items = Array.from({ length: 64 }, (_, id) => ({
+      id,
+      valueOf: () => id % 32
+    }))
+
+    expect(
+      powerSort(items)
+        .slice(0, 4)
+        .map((x) => x.id)
+    ).toEqual([0, 32, 1, 33])
   })
 })
