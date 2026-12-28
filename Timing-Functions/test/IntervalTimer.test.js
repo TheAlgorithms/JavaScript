@@ -79,4 +79,3 @@ describe('IntervalTimer', () => {
     expect(callBack).not.toHaveBeenCalled()
   })
   })
-}
