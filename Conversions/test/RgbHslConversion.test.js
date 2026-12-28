@@ -40,4 +40,12 @@ describe('RgbHslConversion', () => {
   ])('Should return the error message.', (colorRgb, expected) => {
     expect(() => rgbToHsl(colorRgb)).toThrowError(expected)
   })
+
+  test('Should not mutate its input array.', () => {
+    const colorRgb = [24, 98, 118]
+    const result = rgbToHsl(colorRgb)
+    expect(result).toEqual([193, 66, 28])
+    expect(colorRgb).toEqual([24, 98, 118])
+    expect(result).not.toBe(colorRgb)
+  })
 })
