@@ -32,6 +32,7 @@ class IntervalTimer {
   startTimer() {
     this.startTime = Date.now()
     this.lastCheckedTime = this.startTime
+    clearInterval(this.timer)
     this.timer = setInterval(this.callBack, this.interval)
   }
 
