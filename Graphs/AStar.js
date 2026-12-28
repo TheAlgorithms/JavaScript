@@ -12,16 +12,16 @@ export function aStar(graph, start, goals, heuristic) {
       ? goals
       : new Set(Array.isArray(goals) ? goals : [goals])
 
-  if (!Object.prototype.hasOwnProperty.call(graph, start)) {
+  if (!Object.hasOwn(graph, start)) {
     throw new RangeError('Start node not found in graph')
   }
 
-  if (heuristic[start] === undefined) {
+  if (!Object.hasOwn(heuristic, start) || heuristic[start] === undefined) {
     throw new RangeError('Heuristic value missing for start node')
   }
 
-  const costs = { [start]: 0 }
-  const parent = { [start]: null }
+  const costs = new Map([[start, 0]])
+  const parent = new Map([[start, null]])
   const priorityQueue = [{ f: heuristic[start], g: 0, node: start }]
 
   while (priorityQueue.length > 0) {
@@ -41,7 +41,7 @@ export function aStar(graph, start, goals, heuristic) {
       1
     )[0]
 
-    if (currentCost > costs[currentNode]) {
+    if (currentCost > costs.get(currentNode)) {
       continue
     }
 
@@ -50,22 +50,29 @@ export function aStar(graph, start, goals, heuristic) {
       let node = currentNode
       while (node !== null) {
         path.push(node)
-        node = parent[node]
+        node = parent.get(node)
       }
       path.reverse()
       return path
     }
 
-    for (const [neighbor, edgeCost] of graph[currentNode]) {
-      if (heuristic[neighbor] === undefined) {
+    const neighbors = Object.hasOwn(graph, currentNode)
+      ? graph[currentNode]
+      : []
+
+    for (const [neighbor, edgeCost] of neighbors) {
+      if (
+        !Object.hasOwn(heuristic, neighbor) ||
+        heuristic[neighbor] === undefined
+      ) {
         throw new RangeError('Heuristic value missing for neighbor node')
       }
 
       const newCost = currentCost + edgeCost
 
-      if (newCost < (costs[neighbor] ?? Infinity)) {
-        costs[neighbor] = newCost
-        parent[neighbor] = currentNode
+      if (newCost < (costs.get(neighbor) ?? Infinity)) {
+        costs.set(neighbor, newCost)
+        parent.set(neighbor, currentNode)
         priorityQueue.push({
           f: newCost + heuristic[neighbor],
           g: newCost,
