@@ -67,15 +67,18 @@ describe('IntervalTimer', () => {
     expect(timer.getRunTime()).toBe(30)
   })
 
-  it('starting twice does not leave a stale interval running after reset', () => {
-    const callBack = vi.fn()
-    const timer = new IntervalTimer(10, callBack)
-    timer.callBack = callBack
-    timer.interval = 10
-    timer.startTimer()
-    timer.startTimer()
-    timer.resetTimer()
-    vi.advanceTimersByTime(35)
-    expect(callBack).not.toHaveBeenCalled()
-  })
-  })
+  it(
+    'starting twice does not leave a stale interval running after reset',
+    () => {
+      const callBack = vi.fn()
+      const timer = new IntervalTimer(10, callBack)
+      timer.callBack = callBack
+      timer.interval = 10
+      timer.startTimer()
+      timer.startTimer()
+      timer.resetTimer()
+      vi.advanceTimersByTime(35)
+      expect(callBack).not.toHaveBeenCalled()
+    }
+  )
+})
