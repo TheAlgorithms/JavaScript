@@ -33,7 +33,8 @@ function djikstra(graph, V, src) {
         if (mn === -1 || dist[j][0] < dist[mn][0]) mn = j
       }
     }
-
+    if (dist[mn][0] === Infinity) break
+    
     vis[mn] = 1
     for (let j = 0; j < graph[mn].length; j++) {
       const edge = graph[mn][j]
