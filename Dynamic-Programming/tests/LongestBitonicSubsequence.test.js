@@ -1,6 +1,6 @@
-import { longestBitonicSubsequence } from "../LongestBitonicSubsequence";
+import { longestBitonicSubsequence } from '../LongestBitonicSubsequence'
 
-describe("Testing longestBitonicSubsequence", () => {
+describe('Testing longestBitonicSubsequence', () => {
   it.each([
     [[], 0],
     [[1], 1],
@@ -27,8 +27,8 @@ describe("Testing longestBitonicSubsequence", () => {
     [[1, 1, 2, 2, 2], 2],
     [[1, 1, 2, 2, 2, 3, 3, 3, 3], 3],
     [[0, 1, 0, 3, 2, 3], 4],
-    [[10, 10, 9, 9, 2, 2, 5, 5, 3, 3, 7, 7, 101, 101, 18, 18], 5],
-  ])("check with %j", (input, expected) => {
-    expect(longestBitonicSubsequence(input)).toBe(expected);
-  });
-});
+    [[10, 10, 9, 9, 2, 2, 5, 5, 3, 3, 7, 7, 101, 101, 18, 18], 5]
+  ])('check with %j', (input, expected) => {
+    expect(longestBitonicSubsequence(input)).toBe(expected)
+  })
+})
