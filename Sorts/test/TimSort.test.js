@@ -23,3 +23,15 @@ test('The Timsort of the array [9, 0, -5, -11, 3] is [-11, -5, 0, 3, 9]', () => 
   const res = Timsort(arr)
   expect(res).toEqual([-11, -5, 0, 3, 9])
 })
+
+test('Timsort preserves the order of equal keys across runs', () => {
+  const first = { valueOf: () => 1 }
+  const second = { valueOf: () => 1 }
+  // The second item starts a new run after the first 32 elements.
+  const array = [first, ...Array(31).fill(2), second]
+
+  const sorted = Timsort(array)
+
+  expect(sorted[0]).toBe(first)
+  expect(sorted[1]).toBe(second)
+})
