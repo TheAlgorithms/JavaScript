@@ -71,7 +71,7 @@ const Merge = (array, left, mid, right) => {
   let j = 0
   let k = left
   while (i < larr.length && j < rarr.length) {
-    if (larr[i] < rarr[j]) {
+    if (larr[i] <= rarr[j]) {
       array[k++] = larr[i++]
     } else {
       array[k++] = rarr[j++]
