@@ -4,6 +4,10 @@ import {
 } from '../ReverseString'
 
 describe('ReverseStringIterative', () => {
+  it('keeps surrogate pairs together', () => {
+    expect(ReverseStringIterative('A🚀𝄞')).toEqual('𝄞🚀A')
+  })
+
   it('expects to reverse a simple string', () => {
     expect(ReverseStringIterative('reverse')).toEqual('esrever')
     expect(ReverseStringIterative('some')).toEqual('emos')
