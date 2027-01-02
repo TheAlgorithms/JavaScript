@@ -10,6 +10,8 @@
  */
 
 function binarySearch(arr, value, floor, ceiling) {
+  if (floor > ceiling) return -1
+
   // Middle index
   const mid = Math.floor((floor + ceiling) / 2)
 
@@ -17,8 +19,6 @@ function binarySearch(arr, value, floor, ceiling) {
   if (arr[mid] === value) {
     return mid
   }
-
-  if (floor > ceiling) return -1
 
   // If the middle element is great than the value
   // search the left part of the array
@@ -32,6 +32,8 @@ function binarySearch(arr, value, floor, ceiling) {
 }
 
 function exponentialSearch(arr, length, value) {
+  if (length <= 0) return -1
+
   // If value is the first element of the array return this position
   if (arr[0] === value) {
     return 0
@@ -44,7 +46,7 @@ function exponentialSearch(arr, length, value) {
   }
 
   // Call binary search for the range found above
-  return binarySearch(arr, value, i / 2, Math.min(i, length))
+  return binarySearch(arr, value, Math.floor(i / 2), Math.min(i, length - 1))
 }
 
 export { binarySearch, exponentialSearch }
